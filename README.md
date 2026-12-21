@@ -48,7 +48,7 @@ idempotency key. Errors use the typed catalog (`connection_not_found`,
 `not_found`, `validation_error`, …) as `{ "error": "<code>", … }`.
 
 ```bash
-curl -sS -X POST http://hadrontool-telegram:8080/ops/send-message \
+curl -sS -X POST http://amatool-telegram:8080/ops/send-message \
   -H 'content-type: application/json' \
   -H "authorization: Bearer $TELEGRAM_TOOL_TOKEN" \
   -d '{"connectionId":"…","chatId":"555","text":"inbox summary ready"}'
