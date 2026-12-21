@@ -1,19 +1,19 @@
-# hadrontool-telegram
+# amatool-telegram
 
-Telegram tool for the Hadron platform — a standalone capability tool that
+Telegram tool for the Amalit platform — a standalone capability tool that
 **owns the Telegram Bot API provider relationship**: bot tokens, message
 operations, and update polling. It exposes a **provider-neutral** operations
-surface over HTTP; `hadron-server` stays the front door (identity,
+surface over HTTP; `amalit-server` stays the front door (identity,
 authorization, bindings, the chat bridge) and calls this service with
 already-authorized requests.
 
-The tool is **Hadron-blind** (spec 042 decision 6): no core tables, no core
+The tool is **Amalit-blind** (spec 042 decision 6): no core tables, no core
 API. Tool→core is the normalized events ingress only; core→tool is `/ops/*`
-only. When an op needs Hadron context, core passes it in the request.
+only. When an op needs Amalit context, core passes it in the request.
 
-Design + decision record: `hadron-server/specs/042-telegram-integration/plan.md`
+Design + decision record: `amalit-server/specs/042-telegram-integration/plan.md`
 and `hrn:node:hadronmemory.com:hadron-server:reference:hadrontool-telegram`.
-Tracking: hadron-server#592. Pattern precedent: hadrontool-ms-exchange (#396).
+Tracking: amalit-server#592. Pattern precedent: amatool-ms-exchange (#396).
 
 ## Surface
 
@@ -28,7 +28,7 @@ Tracking: hadron-server#592. Pattern precedent: hadrontool-ms-exchange (#396).
 
 All routes require `Authorization: Bearer $TELEGRAM_TOOL_TOKEN`; in
 production the service refuses to start without it. **There is no public
-route** — v1 polls `getUpdates`, so unlike hadrontool-ms-exchange nothing
+route** — v1 polls `getUpdates`, so unlike amatool-ms-exchange nothing
 needs Traefik/DNS exposure.
 
 ### Operations (v1)
@@ -82,20 +82,20 @@ advances* — an unconfigured consumer is deliberate, not an outage.
 - **Bot tokens** are AES-256-GCM-encrypted at rest under this tool's own
   `TOKEN_ENCRYPTION_KEY` (never core's key) and appear in no response, log
   line, or event.
-- **No authorization logic here**: hadron-server authorizes every request
+- **No authorization logic here**: amalit-server authorizes every request
   *before* calling this tool — the tool never re-implements grants, and it
-  cannot reach Hadron data at all.
+  cannot reach Amalit data at all.
 
 ## Development
 
 ```bash
 npm install
 cp .env.example .env           # fill in what you need; see comments
-createdb hadrontool_telegram && npm run db:push
+createdb amatool_telegram && npm run db:push
 npm run dev                    # tsx watch on src/index.ts
 
 npm test                       # vitest — requires the test DB once:
-createdb hadrontool_telegram_test && npm run db:test-setup
+createdb amatool_telegram_test && npm run db:test-setup
 ```
 
 Tests run the real HTTP surface + real Postgres over a fake Bot API — no

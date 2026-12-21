@@ -1,7 +1,7 @@
 /**
  * Environment configuration, validated once at import time.
  *
- * Posture (mirrors hadrontool-ms-exchange): fail LOUD at boot in production
+ * Posture (mirrors amatool-ms-exchange): fail LOUD at boot in production
  * for anything the service cannot safely run without; degrade gracefully in
  * development. There are no provider app credentials here — Telegram's
  * credential is the per-connection bot token, which arrives via
@@ -39,7 +39,7 @@ export const config = {
   /** 32-byte hex key for AES-256-GCM bot-token encryption at rest. */
   tokenEncryptionKey: required('TOKEN_ENCRYPTION_KEY'),
 
-  /** hadron-server's internal event ingress; unset ⇒ events logged + dropped. */
+  /** amalit-server's internal event ingress; unset ⇒ events logged + dropped. */
   coreEventsUrl: env('CORE_EVENTS_URL'),
   coreEventsToken: env('CORE_EVENTS_TOKEN'),
 

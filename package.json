@@ -1,7 +1,7 @@
 {
-  "name": "@hadron/hadrontool-telegram",
+  "name": "@amalit/amatool-telegram",
   "version": "0.1.0",
-  "description": "Hadron Telegram tool — owns the Telegram Bot API provider relationship: bot tokens, message operations, and update polling, behind a provider-neutral HTTP surface.",
+  "description": "Amalit Telegram tool — owns the Telegram Bot API provider relationship: bot tokens, message operations, and update polling, behind a provider-neutral HTTP surface.",
   "type": "module",
   "main": "dist/index.js",
   "engines": {
@@ -17,7 +17,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:push": "prisma db push",
-    "db:test-setup": "DATABASE_URL=postgresql://holger@localhost:5432/hadrontool_telegram_test prisma db push"
+    "db:test-setup": "DATABASE_URL=postgresql://holger@localhost:5432/amatool_telegram_test prisma db push"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
