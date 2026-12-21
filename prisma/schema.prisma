@@ -1,9 +1,9 @@
-// hadrontool-telegram — the tool's OWN small database.
+// amatool-telegram — the tool's OWN small database.
 //
 // Boundary (spec 042, decided 2026-07-09/10): this tool owns everything
 // provider-specific — encrypted bot tokens, the getUpdates poll cursor,
 // idempotency records. It is Hadron-blind: no core tables, no core API.
-// hadron-server keeps only the connection identity record and runs
+// amalit-server keeps only the connection identity record and runs
 // authorization BEFORE it ever calls this service; the only tool→core
 // channel is the normalized events ingress.
 
@@ -21,7 +21,7 @@ enum ConnectionStatus {
   ERROR
 }
 
-/// One registered Telegram bot. The `id` is returned to hadron-server at
+/// One registered Telegram bot. The `id` is returned to amalit-server at
 /// creation time and is the `connectionId` every operation call carries.
 model Connection {
   id          String           @id @default(cuid())
@@ -38,7 +38,7 @@ model Connection {
   /// AES-256-GCM-encrypted bot token (iv‖tag‖ciphertext, base64), under
   /// this tool's own TOKEN_ENCRYPTION_KEY — never core's key.
   tokenEnc    String           @map("token_enc")
-  /// SHA-256 (hex) of the caller's opaque `registrationKey` (#5, hadron-server#4829),
+  /// SHA-256 (hex) of the caller's opaque `registrationKey` (#5, amalit-server#4829),
   /// NULL = a legacy or keyless registration. Only the digest is stored, so the key
   /// itself is never at rest; adoption compares digests in constant time.
   registrationKeyHash String?  @map("registration_key_hash")

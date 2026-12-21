@@ -10,7 +10,7 @@
  *   *    /connections…        connection plane   (bearer-gated, internal)
  *
  * No public route at all — spec 042 decision 4: v1 polls getUpdates, so
- * unlike hadrontool-ms-exchange there is no webhook ingress to expose.
+ * unlike amatool-ms-exchange there is no webhook ingress to expose.
  */
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import { config } from './config.js';
@@ -47,7 +47,7 @@ export function createApp(db: Db, provider: TelegramProvider, _forward: EventFor
 
   app.get('/info', requireToolToken, (_req, res) => {
     res.json({
-      name: 'hadrontool-telegram',
+      name: 'amatool-telegram',
       version: VERSION,
       provider: 'telegram',
       operations: Object.keys(OPERATIONS),

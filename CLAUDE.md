@@ -1,15 +1,15 @@
-# Agent dev guide — hadrontool-telegram
+# Agent dev guide — amatool-telegram
 
-Standalone Hadron capability tool for Telegram (Bot API). Third application
+Standalone Amalit capability tool for Telegram (Bot API). Third application
 of the capability-tool pattern (pdf → ms-exchange → telegram); when in doubt,
-mirror hadrontool-ms-exchange — the two repos deliberately share structure,
+mirror amatool-ms-exchange — the two repos deliberately share structure,
 posture, and idioms.
 
 ## The three load-bearing invariants
 
 1. **Hadron-blind** (spec 042 decision 6): this tool never touches core's
    tables or API. Tool→core = the events forwarder only; core→tool =
-   `/ops/*` only. When an op needs Hadron context, core passes it in the
+   `/ops/*` only. When an op needs Amalit context, core passes it in the
    request — *invert, don't query*.
 2. **Cursor advance = confirmation** (src/jobs/poller.ts): calling
    getUpdates with a higher offset makes Telegram DELETE the updates below
@@ -24,8 +24,8 @@ posture, and idioms.
 ## Commands
 
 ```bash
-npm run dev            # tsx watch (needs .env; createdb hadrontool_telegram + npm run db:push once)
-npm test               # vitest vs hadrontool_telegram_test (createdb + npm run db:test-setup once)
+npm run dev            # tsx watch (needs .env; createdb amatool_telegram + npm run db:push once)
+npm test               # vitest vs amatool_telegram_test (createdb + npm run db:test-setup once)
 npm run typecheck      # prisma generate + tsc --noEmit
 ```
 
@@ -34,9 +34,9 @@ Tests run the real Express app + real Postgres over the fake provider in
 
 ## Where things live
 
-- Spec/plan: `hadron-server/specs/042-telegram-integration/plan.md`; decision
+- Spec/plan: `amalit-server/specs/042-telegram-integration/plan.md`; decision
   node `hrn:node:hadronmemory.com:hadron-server:reference:hadrontool-telegram`;
-  tracking hadron-server#592.
+  tracking amalit-server#592.
 - Error codes are a PUBLIC contract (core's telegramClient passes them
   through verbatim) — add codes, never change meanings (src/errors.ts).
 - The normalized message shape is shared by the ops responses AND the event

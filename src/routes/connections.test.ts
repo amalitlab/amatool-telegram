@@ -32,7 +32,7 @@ describe('POST /connections', () => {
 
     expect(res.status).toBe(201);
     expect(res.body.botId).toBe('7777');
-    expect(res.body.botUsername).toBe('hadron_test_bot');
+    expect(res.body.botUsername).toBe('amalit_test_bot');
     expect(res.body.canReadAllGroupMessages).toBe(true);
     expect(res.body.status).toBe('ACTIVE');
     // The token appears NOWHERE in the response.
@@ -72,7 +72,7 @@ describe('POST /connections', () => {
   });
 });
 
-describe('POST /connections registrationKey (#5, tool half of hadron-server#4829)', () => {
+describe('POST /connections registrationKey (#5, tool half of amalit-server#4829)', () => {
   const KEY = 'k'.repeat(32);
   const OTHER = 'z'.repeat(32);
   const post = (app: ReturnType<typeof createApp>, body: Record<string, unknown>) =>
@@ -223,7 +223,7 @@ describe('GET/DELETE /connections/:id', () => {
 
     const got = await request(app).get(`/connections/${created.body.id}`).set(AUTH);
     expect(got.status).toBe(200);
-    expect(got.body.botUsername).toBe('hadron_test_bot');
+    expect(got.body.botUsername).toBe('amalit_test_bot');
     expect(got.body.pollingEnabled).toBe(true);
     expect(got.body.lastUpdateId).toBe(0);
 
@@ -235,7 +235,7 @@ describe('GET/DELETE /connections/:id', () => {
   });
 });
 
-describe('a repeat DELETE answers success for a connection already deleted (#8, tool half of hadron-server#4847)', () => {
+describe('a repeat DELETE answers success for a connection already deleted (#8, tool half of amalit-server#4847)', () => {
   it('answers 200 {deleted:true} again and leaves deletedAt exactly as the first delete set it', async () => {
     const app = createApp(db, fakeProvider(), noopForward);
     const created = await request(app).post('/connections').set(AUTH).send({ botToken: 't-1' });

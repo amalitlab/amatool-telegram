@@ -1,6 +1,6 @@
 /**
  * Provider-neutral operations — the spec 042 contract surface, following the
- * spec 002 shape. hadron-server's telegramClient calls POST /ops/<name>;
+ * spec 002 shape. amalit-server's telegramClient calls POST /ops/<name>;
  * nothing Bot-API-shaped leaks out of this layer (TgMessage is normalized to
  * the same TelegramMessage shape the event plane uses, so the pull and push
  * surfaces cannot drift apart silently).

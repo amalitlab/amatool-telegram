@@ -13,7 +13,7 @@ import { telegramProvider } from './providers/botapi/client.js';
 const app = createApp(db, telegramProvider, forwardEventToCore);
 
 app.listen(config.port, () => {
-  logInfo(`hadrontool-telegram listening on :${config.port}`);
+  logInfo(`amatool-telegram listening on :${config.port}`);
   if (!config.coreEventsUrl) {
     logInfo('CORE_EVENTS_URL not set — inbound Telegram events will be logged and dropped');
   }

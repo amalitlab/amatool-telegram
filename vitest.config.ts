@@ -5,9 +5,9 @@ export default defineConfig({
     environment: 'node',
     include: ['src/**/*.test.ts'],
     // Tests always run against the dedicated test DB, regardless of .env —
-    // same posture as hadron-server's vitest config.
+    // same posture as amalit-server's vitest config.
     env: {
-      DATABASE_URL: 'postgresql://holger@localhost:5432/hadrontool_telegram_test',
+      DATABASE_URL: 'postgresql://holger@localhost:5432/amatool_telegram_test',
       NODE_ENV: 'test',
       TOKEN_ENCRYPTION_KEY: '00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff',
       TELEGRAM_TOOL_TOKEN: 'test-tool-token',

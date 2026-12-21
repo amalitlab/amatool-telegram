@@ -1,6 +1,6 @@
 /**
  * Event plane, tool → core (spec 042): normalized Telegram events are POSTed
- * to hadron-server's internal ingress over HTTP now, designed so the
+ * to amalit-server's internal ingress over HTTP now, designed so the
  * transport can wrap behind a NATS subject later without touching callers.
  *
  * DELIVERY CONTRACT (the spec-042 invariant the reviews hardened): the
