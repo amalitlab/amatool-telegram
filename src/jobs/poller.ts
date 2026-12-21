@@ -12,7 +12,7 @@
  * poison event from wedging the whole stream: after N failed cycles it is
  * logged loudly and skipped.
  *
- * The worker is Amalit-blind like everything here: it normalizes updates and
+ * The worker is Hadron-blind like everything here: it normalizes updates and
  * hands them to the forwarder; core owns bindings, users, and chat nodes.
  */
 import { randomUUID } from 'node:crypto';

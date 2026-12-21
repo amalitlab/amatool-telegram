@@ -32,7 +32,7 @@ describe('POST /connections', () => {
 
     expect(res.status).toBe(201);
     expect(res.body.botId).toBe('7777');
-    expect(res.body.botUsername).toBe('hadron_test_bot');
+    expect(res.body.botUsername).toBe('amalit_test_bot');
     expect(res.body.canReadAllGroupMessages).toBe(true);
     expect(res.body.status).toBe('ACTIVE');
     // The token appears NOWHERE in the response.
@@ -223,7 +223,7 @@ describe('GET/DELETE /connections/:id', () => {
 
     const got = await request(app).get(`/connections/${created.body.id}`).set(AUTH);
     expect(got.status).toBe(200);
-    expect(got.body.botUsername).toBe('hadron_test_bot');
+    expect(got.body.botUsername).toBe('amalit_test_bot');
     expect(got.body.pollingEnabled).toBe(true);
     expect(got.body.lastUpdateId).toBe(0);
 

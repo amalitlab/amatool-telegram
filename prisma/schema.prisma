@@ -2,7 +2,7 @@
 //
 // Boundary (spec 042, decided 2026-07-09/10): this tool owns everything
 // provider-specific — encrypted bot tokens, the getUpdates poll cursor,
-// idempotency records. It is Amalit-blind: no core tables, no core API.
+// idempotency records. It is Hadron-blind: no core tables, no core API.
 // amalit-server keeps only the connection identity record and runs
 // authorization BEFORE it ever calls this service; the only tool→core
 // channel is the normalized events ingress.

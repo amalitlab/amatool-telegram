@@ -19,7 +19,7 @@ import { clearPollerState, drainOnce, eventForUpdate } from './poller.js';
 /** Seed one ACTIVE connection; returns its id. */
 async function seedConnection(): Promise<string> {
   const row = await db.connection.create({
-    data: { botId: '7777', botUsername: 'hadron_test_bot', tokenEnc: encryptToken('raw-bot-token') },
+    data: { botId: '7777', botUsername: 'amalit_test_bot', tokenEnc: encryptToken('raw-bot-token') },
   });
   return row.id;
 }

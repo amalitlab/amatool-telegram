@@ -23,7 +23,7 @@ export function botUser(overrides: Partial<TgUser> = {}): TgUser {
     id: 7777,
     is_bot: true,
     first_name: 'Amalit Bot',
-    username: 'hadron_test_bot',
+    username: 'amalit_test_bot',
     can_join_groups: true,
     can_read_all_group_messages: false,
     ...overrides,
