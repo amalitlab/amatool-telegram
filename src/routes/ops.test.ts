@@ -20,7 +20,7 @@ async function seedConnection(overrides: Record<string, unknown> = {}): Promise<
   const row = await db.connection.create({
     data: {
       botId: '7777',
-      botUsername: 'hadron_test_bot',
+      botUsername: 'amalit_test_bot',
       tokenEnc: encryptToken('raw-bot-token'),
       ...overrides,
     },

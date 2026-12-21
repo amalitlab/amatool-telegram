@@ -7,7 +7,7 @@ posture, and idioms.
 
 ## The three load-bearing invariants
 
-1. **Amalit-blind** (spec 042 decision 6): this tool never touches core's
+1. **Hadron-blind** (spec 042 decision 6): this tool never touches core's
    tables or API. Tool→core = the events forwarder only; core→tool =
    `/ops/*` only. When an op needs Amalit context, core passes it in the
    request — *invert, don't query*.
